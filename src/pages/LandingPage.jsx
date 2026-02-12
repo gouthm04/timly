@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-function LandingPage() {
+function LandingPage({ stats }) {
   return (
     <section className="landing-layout">
       <section className="landing-hero card">
@@ -25,16 +25,30 @@ function LandingPage() {
           <h3>Today at a glance</h3>
           <div className="mini-metrics">
             <article>
-              <strong>03</strong>
+              <strong>{stats.highUrgency.length}</strong>
               <small>High urgency</small>
             </article>
             <article>
-              <strong>05</strong>
+              <strong>{stats.upcoming.length}</strong>
               <small>Upcoming</small>
             </article>
             <article>
-              <strong>01</strong>
+              <strong>{stats.overdue.length}</strong>
               <small>Overdue</small>
+            </article>
+          </div>
+          <div className="mini-metrics secondary">
+            <article>
+              <strong>{stats.total}</strong>
+              <small>Total tasks</small>
+            </article>
+            <article>
+              <strong>{stats.completedCount}</strong>
+              <small>Completed</small>
+            </article>
+            <article>
+              <strong>{stats.completionRate}%</strong>
+              <small>Progress</small>
             </article>
           </div>
           <div className="landing-tip">

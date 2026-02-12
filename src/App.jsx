@@ -101,7 +101,7 @@ function App() {
 
       <main className="main-content">
         <Routes>
-          <Route path="/" element={<LandingPage />} />
+          <Route path="/" element={<LandingPage stats={stats} />} />
           <Route
             path="/dashboard"
             element={<DashboardPage stats={stats} onQuickAddPath="/add-task" getDaysRemaining={getDaysRemaining} />}

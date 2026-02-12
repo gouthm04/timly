@@ -161,6 +161,10 @@ a {
   gap: 0.6rem;
 }
 
+.mini-metrics.secondary {
+  margin-top: 0.6rem;
+}
+
 .mini-metrics article {
   border: 1px solid var(--border);
   border-radius: 10px;
