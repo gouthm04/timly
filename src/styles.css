@@ -671,10 +671,32 @@ a {
   cursor: pointer;
 }
 
+.filter-btn span {
+  margin-left: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.08rem 0.4rem;
+  font-size: 0.75rem;
+}
+
 .filter-btn.active {
   border-color: #8bcfc5;
   background: #ecfaf7;
   color: #0b5c55;
+}
+
+.filter-btn.active span {
+  border-color: #8bcfc5;
+  background: #f5fffd;
+}
+
+.task-empty-message {
+  border: 1px dashed #cde3df;
+  background: #f8fdfc;
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+  margin-bottom: 0.8rem;
+  color: #395062;
 }
 
 .task-grid {

@@ -27,17 +27,42 @@ function TaskListPage({ tasks, onMarkCompleted, onDeleteTask, getDaysRemaining }
     return sortedTasks
   }, [filter, getDaysRemaining, sortedTasks])
 
+  const counts = useMemo(() => {
+    const pending = sortedTasks.filter((task) => !task.completed).length
+    const completed = sortedTasks.filter((task) => task.completed).length
+    const overdue = sortedTasks.filter((task) => !task.completed && getDaysRemaining(task.deadline) < 0).length
+    return {
+      all: sortedTasks.length,
+      pending,
+      completed,
+      overdue,
+    }
+  }, [getDaysRemaining, sortedTasks])
+
   return (
     <section>
       <div className="task-list-header">
         <h2 className="page-title">Task List</h2>
         <div className="task-filters">
-          <button type="button" className={`filter-btn ${filter === 'all' ? 'active' : ''}`} onClick={() => setFilter('all')}>All</button>
-          <button type="button" className={`filter-btn ${filter === 'pending' ? 'active' : ''}`} onClick={() => setFilter('pending')}>Pending</button>
-          <button type="button" className={`filter-btn ${filter === 'completed' ? 'active' : ''}`} onClick={() => setFilter('completed')}>Completed</button>
-          <button type="button" className={`filter-btn ${filter === 'overdue' ? 'active' : ''}`} onClick={() => setFilter('overdue')}>Overdue</button>
+          <button type="button" className={`filter-btn ${filter === 'all' ? 'active' : ''}`} onClick={() => setFilter('all')}>
+            All <span>{counts.all}</span>
+          </button>
+          <button type="button" className={`filter-btn ${filter === 'pending' ? 'active' : ''}`} onClick={() => setFilter('pending')}>
+            Pending <span>{counts.pending}</span>
+          </button>
+          <button type="button" className={`filter-btn ${filter === 'completed' ? 'active' : ''}`} onClick={() => setFilter('completed')}>
+            Completed <span>{counts.completed}</span>
+          </button>
+          <button type="button" className={`filter-btn ${filter === 'overdue' ? 'active' : ''}`} onClick={() => setFilter('overdue')}>
+            Overdue <span>{counts.overdue}</span>
+          </button>
         </div>
       </div>
+      {filteredTasks.length === 0 && (
+        <div className="task-empty-message">
+          No tasks found for <strong>{filter}</strong>. Try another filter or add a new task.
+        </div>
+      )}
       <div className="task-grid">
         {filteredTasks.map((task) => {
           const daysRemaining = getDaysRemaining(task.deadline)
