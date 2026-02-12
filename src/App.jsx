@@ -56,6 +56,10 @@ function App() {
     setTasks((prev) => prev.map((task) => (task.id === id ? { ...task, completed: true } : task)))
   }
 
+  const deleteTask = (id) => {
+    setTasks((prev) => prev.filter((task) => task.id !== id))
+  }
+
   const stats = useMemo(() => {
     const total = tasks.length
     const pending = tasks.filter((t) => !t.completed)
@@ -105,7 +109,14 @@ function App() {
           <Route path="/add-task" element={<AddTaskPage onAddTask={addTask} />} />
           <Route
             path="/tasks"
-            element={<TaskListPage tasks={tasks} onMarkCompleted={markCompleted} getDaysRemaining={getDaysRemaining} />}
+            element={
+              <TaskListPage
+                tasks={tasks}
+                onMarkCompleted={markCompleted}
+                onDeleteTask={deleteTask}
+                getDaysRemaining={getDaysRemaining}
+              />
+            }
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

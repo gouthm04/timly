@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 
-function TaskListPage({ tasks, onMarkCompleted, getDaysRemaining }) {
+function TaskListPage({ tasks, onMarkCompleted, onDeleteTask, getDaysRemaining }) {
   const [filter, setFilter] = useState('all')
 
   const taskClassByDeadline = (days) => {
@@ -52,8 +52,18 @@ function TaskListPage({ tasks, onMarkCompleted, getDaysRemaining }) {
                 <span><strong>Priority:</strong> {task.priority}</span>
               </div>
               {!task.completed && (
-                <button className="btn btn-ghost" onClick={() => onMarkCompleted(task.id)}>
-                  Mark as Completed
+                <div className="task-actions">
+                  <button className="btn btn-ghost" onClick={() => onMarkCompleted(task.id)}>
+                    Mark as Completed
+                  </button>
+                  <button className="btn btn-danger" onClick={() => onDeleteTask(task.id)}>
+                    Delete
+                  </button>
+                </div>
+              )}
+              {task.completed && (
+                <button className="btn btn-danger" onClick={() => onDeleteTask(task.id)}>
+                  Delete
                 </button>
               )}
             </article>

@@ -290,6 +290,18 @@ a {
   background: #fff;
 }
 
+.btn-danger {
+  border-color: #f5c2c2;
+  background: #fff5f5;
+  color: #b91c1c;
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
 .dashboard-wrap {
   display: grid;
   gap: 1rem;
