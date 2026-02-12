@@ -1,5 +1,5 @@
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import LandingPage from './pages/LandingPage'
 import DashboardPage from './pages/DashboardPage'
 import AddTaskPage from './pages/AddTaskPage'
@@ -35,7 +35,18 @@ const getDaysRemaining = (deadline) => {
 }
 
 function App() {
-  const [tasks, setTasks] = useState(seedTasks)
+  const [tasks, setTasks] = useState(() => {
+    try {
+      const stored = localStorage.getItem('timly.tasks')
+      return stored ? JSON.parse(stored) : seedTasks
+    } catch {
+      return seedTasks
+    }
+  })
+
+  useEffect(() => {
+    localStorage.setItem('timly.tasks', JSON.stringify(tasks))
+  }, [tasks])
 
   const addTask = (task) => {
     setTasks((prev) => [...prev, { ...task, id: Date.now(), completed: false }])
