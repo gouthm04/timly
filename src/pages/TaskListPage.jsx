@@ -1,4 +1,8 @@
+import { useMemo, useState } from 'react'
+
 function TaskListPage({ tasks, onMarkCompleted, getDaysRemaining }) {
+  const [filter, setFilter] = useState('all')
+
   const taskClassByDeadline = (days) => {
     if (days < 0) return 'task-card overdue'
     if (days <= 2) return 'task-card about-to'
@@ -16,11 +20,26 @@ function TaskListPage({ tasks, onMarkCompleted, getDaysRemaining }) {
     return `${daysRemaining} day(s) left`
   }
 
+  const filteredTasks = useMemo(() => {
+    if (filter === 'pending') return sortedTasks.filter((task) => !task.completed)
+    if (filter === 'completed') return sortedTasks.filter((task) => task.completed)
+    if (filter === 'overdue') return sortedTasks.filter((task) => !task.completed && getDaysRemaining(task.deadline) < 0)
+    return sortedTasks
+  }, [filter, getDaysRemaining, sortedTasks])
+
   return (
     <section>
-      <h2 className="page-title">Task List</h2>
+      <div className="task-list-header">
+        <h2 className="page-title">Task List</h2>
+        <div className="task-filters">
+          <button type="button" className={`filter-btn ${filter === 'all' ? 'active' : ''}`} onClick={() => setFilter('all')}>All</button>
+          <button type="button" className={`filter-btn ${filter === 'pending' ? 'active' : ''}`} onClick={() => setFilter('pending')}>Pending</button>
+          <button type="button" className={`filter-btn ${filter === 'completed' ? 'active' : ''}`} onClick={() => setFilter('completed')}>Completed</button>
+          <button type="button" className={`filter-btn ${filter === 'overdue' ? 'active' : ''}`} onClick={() => setFilter('overdue')}>Overdue</button>
+        </div>
+      </div>
       <div className="task-grid">
-        {sortedTasks.map((task) => {
+        {filteredTasks.map((task) => {
           const daysRemaining = getDaysRemaining(task.deadline)
           return (
             <article key={task.id} className={taskClassByDeadline(daysRemaining)}>
