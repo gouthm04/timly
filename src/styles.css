@@ -280,6 +280,18 @@ a {
   justify-content: center;
 }
 
+.btn:focus-visible,
+.nav-links a:focus-visible,
+.quick-link:focus-visible {
+  outline: 2px solid #1f9f95;
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .btn-primary {
   background: var(--brand);
   color: #fff;
@@ -304,6 +316,46 @@ a {
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.12rem 0.5rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.badge-high {
+  color: #9a3412;
+  border: 1px solid #fdba74;
+  background: #fff7ed;
+}
+
+.badge-medium {
+  color: #7c2d12;
+  border: 1px solid #fdba74;
+  background: #fffaf0;
+}
+
+.badge-low {
+  color: #14532d;
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+}
+
+.badge-completed {
+  color: #065f46;
+  border: 1px solid #99f6e4;
+  background: #ecfdf5;
+}
+
+.badge-pending {
+  color: #334155;
+  border: 1px solid #dbe2ea;
+  background: #f8fafc;
 }
 
 .dashboard-wrap {
@@ -482,6 +534,24 @@ a {
   color: var(--muted);
 }
 
+.empty-state.enhanced {
+  display: grid;
+  justify-items: start;
+  gap: 0.28rem;
+}
+
+.empty-icon {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #cde4df;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #276861;
+  background: #f3fbfa;
+}
+
 .dashboard-action {
   display: flex;
   flex-direction: column;
@@ -519,6 +589,12 @@ a {
 .task-form label {
   display: grid;
   gap: 0.35rem;
+  font-weight: 600;
+}
+
+.field-error {
+  color: #b91c1c;
+  font-size: 0.82rem;
   font-weight: 600;
 }
 
@@ -666,6 +742,34 @@ a {
   gap: 0.45rem;
 }
 
+.task-controls {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr auto;
+  gap: 0.7rem;
+  margin-bottom: 0.85rem;
+  align-items: end;
+}
+
+.control-item {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+
+.control-item input,
+.control-item select {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.56rem 0.68rem;
+  font: inherit;
+}
+
+.compact-toggle.active {
+  border-color: #8bcfc5;
+  color: #0b5c55;
+  background: #ecfaf7;
+}
+
 .filter-btn {
   border: 1px solid var(--border);
   background: #fff;
@@ -706,6 +810,7 @@ a {
 .task-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-auto-rows: 1fr;
   gap: 0.9rem;
 }
 
@@ -714,6 +819,32 @@ a {
   background: #fff;
   border-radius: 14px;
   padding: 1rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(23, 33, 43, 0.09);
+}
+
+.task-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.task-badges {
+  display: flex;
+  gap: 0.32rem;
+  flex-wrap: wrap;
+}
+
+.task-card.compact p {
+  display: none;
 }
 
 .task-card h3 {
@@ -731,6 +862,10 @@ a {
   font-size: 0.95rem;
 }
 
+.task-card .task-actions {
+  margin-top: auto;
+}
+
 .task-card.overdue {
   border-color: var(--overdue);
 }
@@ -741,6 +876,56 @@ a {
 
 .task-card.on-time {
   border-color: var(--safe);
+}
+
+.task-skeleton {
+  min-height: 158px;
+  border-radius: 14px;
+  border: 1px solid #dae6e2;
+  background: linear-gradient(110deg, #f2f6f6 8%, #e9efee 18%, #f2f6f6 33%);
+  background-size: 220% 100%;
+  animation: shimmer 1.35s linear infinite;
+}
+
+.toast-stack {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  gap: 0.55rem;
+  z-index: 1000;
+}
+
+.toast {
+  border-radius: 10px;
+  padding: 0.62rem 0.72rem;
+  border: 1px solid var(--border);
+  background: #fff;
+  box-shadow: 0 12px 22px rgba(23, 33, 43, 0.11);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.toast-success {
+  border-color: #86efac;
+  color: #14532d;
+  background: #f0fdf4;
+}
+
+.toast-danger {
+  border-color: #fca5a5;
+  color: #991b1b;
+  background: #fff1f2;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
 }
 
 @media (max-width: 700px) {
@@ -778,5 +963,14 @@ a {
   .task-list-header {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .task-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .toast-stack {
+    right: 0.7rem;
+    left: 0.7rem;
   }
 }
